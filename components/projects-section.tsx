@@ -1,20 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-import { ExternalLink, Play, Stethoscope, MonitorPlay, Zap, Code2, TestTube, CreditCard } from "lucide-react";
+import { ArrowUpRight, Play, Stethoscope, MonitorPlay, Zap, Code2, TestTube, CreditCard, Github } from "lucide-react";
+import { Reveal, trackPointer } from "@/components/reveal";
 
-const projects = [
+export const projects = [
   {
     id: 1,
     title: "DentalDoc - Historia Clínica Electrónica",
@@ -192,214 +189,171 @@ const projects = [
 ];
 
 export function ProjectsSection() {
-  const [selectedProject, setSelectedProject] = useState<
-    (typeof projects)[0] | null
-  >(null);
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
+  const SelectedIcon = selectedProject?.icon;
 
   return (
-    <section id="proyectos" className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-12">
-          <p className="text-primary font-mono text-sm mb-2 tracking-wider">
-            PROYECTOS
+    <section id="proyectos" className="relative px-6 py-[120px] md:px-10">
+      <div className="mx-auto max-w-[1440px]">
+        <Reveal className="mb-16 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+          <div>
+            <p className="eyebrow">Proyectos</p>
+            <h2 className="heading-lg mt-6 text-platinum">Trabajo destacado</h2>
+          </div>
+          <p className="max-w-[420px] text-base leading-[1.5] text-silver">
+            Sistemas clínicos, visualización médica, tiempo real y automatización
+            QA, construidos de punta a punta.
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-            Trabajo destacado
-          </h2>
-        </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => {
+        </Reveal>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map((project, index) => {
             const IconComponent = project.icon;
             return (
-              <Card
-                key={project.id}
-                className="bg-card border-border hover:border-primary/50 transition-all duration-300 group"
-              >
-                <CardHeader>
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <IconComponent className="h-6 w-6 text-primary" />
+              <Reveal key={project.id} delay={(index % 2) * 120}>
+                <article
+                  onPointerMove={trackPointer}
+                  className="surface-card group flex h-full flex-col p-9 md:p-10"
+                >
+                  <div className="mb-10 flex items-start justify-between gap-6">
+                    <div className="flex items-center gap-4">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-abyss/60 text-mist transition-colors duration-300 group-hover:text-[#cbfffc]">
+                        <IconComponent className="h-5 w-5" strokeWidth={1.5} />
+                      </span>
+                      <span className="text-[10px] uppercase tracking-[0.15em] text-silver">
+                        {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+                      </span>
                     </div>
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-primary transition-colors"
-                        aria-label="Ver en GitHub"
-                      >
-                        <ExternalLink className="h-5 w-5" />
-                      </a>
-                    )}
+                    <button
+                      onClick={() => setSelectedProject(project)}
+                      className="arrow-btn"
+                      aria-label={`Ver detalles de ${project.title}`}
+                    >
+                      <ArrowUpRight strokeWidth={1.5} />
+                    </button>
                   </div>
-                  <CardTitle className="text-xl text-card-foreground leading-snug group-hover:text-primary transition-colors">
+
+                  <h3
+                    className="cursor-pointer text-[24px] leading-[1.3] tracking-[-0.02em] text-platinum"
+                    onClick={() => setSelectedProject(project)}
+                  >
                     {project.title}
-                  </CardTitle>
-                  {/* Solo mostrar el botón para ver el video en LinkedIn */}
-                  {project.videoLinkedinUrl && (
-                    <div className="w-full flex flex-col items-center mt-4">
-                      <a
-                        href={project.videoLinkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2 bg-primary text-white rounded-lg font-semibold shadow hover:bg-primary/80 transition-colors flex items-center gap-2"
-                      >
-                        <Play className="w-4 h-4" />
-                        Ver video en LinkedIn
-                      </a>
-                    </div>
-                  )}
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
+                  </h3>
+                  <p className="mt-4 text-base leading-[1.5] text-silver">{project.description}</p>
+
+                  <div className="mt-8 flex flex-wrap gap-2">
                     {project.technologies.slice(0, 4).map((tech) => (
-                      <Badge
-                        key={tech}
-                        variant="secondary"
-                        className="text-xs font-mono"
-                      >
-                        {tech}
-                      </Badge>
+                      <span key={tech} className="chip">{tech}</span>
                     ))}
                     {project.technologies.length > 4 && (
-                      <Badge variant="secondary" className="text-xs font-mono">
-                        +{project.technologies.length - 4}
-                      </Badge>
+                      <span className="chip">+{project.technologies.length - 4}</span>
                     )}
                   </div>
-                  <Dialog open={selectedProject?.id === project.id} onOpenChange={(open) => { if (!open) setSelectedProject(null); }}>
-                    <div className="flex gap-2">
-                      <DialogTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="gap-2 text-primary hover:text-primary/80 -ml-2"
-                          onClick={() => setSelectedProject(project)}
-                        >
-                          Ver detalles
-                          <ExternalLink className="h-4 w-4" />
-                        </Button>
-                      </DialogTrigger>
+
+                  <div className="mt-auto pt-10">
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/[0.08] pt-6">
+                      <button onClick={() => setSelectedProject(project)} className="nav-link !text-platinum">
+                        Ver detalles
+                      </button>
                       {project.videoLinkedinUrl && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          className="gap-2 text-primary border-primary hover:bg-primary/10"
+                        <a
+                          href={project.videoLinkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="nav-link inline-flex items-center gap-2"
                         >
-                          <a
-                            href={project.videoLinkedinUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Ver en LinkedIn"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                            LinkedIn
-                          </a>
-                        </Button>
+                          <Play className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          Video en LinkedIn
+                        </a>
                       )}
                       {project.githubUrl && (
-                        <Button
-                          asChild
-                          variant="outline"
-                          size="sm"
-                          className="gap-2 text-primary border-primary hover:bg-primary/10"
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="nav-link inline-flex items-center gap-2"
                         >
-                          <a
-                            href={project.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Ver repositorio"
-                          >
-                            <Code2 className="h-4 w-4" />
-                            Repositorio
-                          </a>
-                        </Button>
+                          <Github className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          Repositorio
+                        </a>
                       )}
                     </div>
-                    {selectedProject?.id === project.id && (
-                      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-                        <DialogHeader>
-                          <div className="flex items-center gap-3 mb-2">
-                            <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                              <IconComponent className="h-5 w-5 text-primary" />
-                            </div>
-                            <DialogTitle className="text-xl">
-                              {selectedProject.title}
-                            </DialogTitle>
-                          </div>
-                          <DialogDescription className="text-base pt-2 leading-relaxed">
-                            {selectedProject.fullDescription}
-                          </DialogDescription>
-                        </DialogHeader>
-                        {selectedProject.features && (
-                          <div className="mt-4">
-                            <h4 className="text-sm font-semibold text-foreground mb-3">
-                              Características principales
-                            </h4>
-                            <ul className="grid grid-cols-2 gap-2">
-                              {selectedProject.features.map((feature, index) => (
-                                <li
-                                  key={index}
-                                  className="flex items-center gap-2 text-sm text-muted-foreground"
-                                >
-                                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                                  {feature}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-
-                        <div className="flex flex-wrap gap-2 pt-4 border-t border-border mt-4">
-                          {selectedProject.technologies.map((tech) => (
-                            <Badge
-                              key={tech}
-                              variant="secondary"
-                              className="font-mono"
-                            >
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                        {selectedProject.githubUrl && (
-                          <div className="pt-4 flex flex-wrap gap-2">
-                            <Button asChild variant="outline" className="gap-2 bg-transparent">
-                              <a
-                                href={selectedProject.githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                <Code2 className="h-4 w-4" />
-                                Frontend
-                              </a>
-                            </Button>
-                            {selectedProject.backendGithubUrl && (
-                              <Button asChild variant="outline" className="gap-2 bg-transparent">
-                                <a
-                                  href={selectedProject.backendGithubUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                >
-                                  <Code2 className="h-4 w-4" />
-                                  Backend
-                                </a>
-                              </Button>
-                            )}
-                          </div>
-                        )}
-                      </DialogContent>
-                    )}
-                  </Dialog>
-                </CardContent>
-              </Card>
+                  </div>
+                </article>
+              </Reveal>
             );
           })}
         </div>
       </div>
+
+      <Dialog open={!!selectedProject} onOpenChange={(open) => !open && setSelectedProject(null)}>
+        {selectedProject && SelectedIcon && (
+          <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
+            <DialogHeader className="text-left">
+              <div className="mb-4 flex items-center gap-4">
+                <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-kelp text-[#cbfffc]">
+                  <SelectedIcon className="h-5 w-5" strokeWidth={1.5} />
+                </span>
+                <p className="eyebrow">Proyecto</p>
+              </div>
+              <DialogTitle className="pr-8 text-[clamp(1.6rem,1.2rem+1.4vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-platinum">
+                {selectedProject.title}
+              </DialogTitle>
+              <DialogDescription className="pt-4 text-base leading-[1.5] text-silver">
+                {selectedProject.fullDescription}
+              </DialogDescription>
+            </DialogHeader>
+
+            {selectedProject.features && (
+              <div className="mt-6">
+                <h4 className="mb-4 text-[12px] font-medium uppercase tracking-[0.12em] text-mist">
+                  Características principales
+                </h4>
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {selectedProject.features.map((feature, i) => (
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 rounded-[6px] bg-kelp/60 px-4 py-3 text-sm text-mist"
+                    >
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#cbfffc]" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.08] pt-6">
+              {selectedProject.technologies.map((tech) => (
+                <span key={tech} className="chip">{tech}</span>
+              ))}
+            </div>
+
+            {(selectedProject.githubUrl || selectedProject.videoLinkedinUrl) && (
+              <div className="flex flex-wrap gap-3 pt-6">
+                {selectedProject.videoLinkedinUrl && (
+                  <a href={selectedProject.videoLinkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-aurora">
+                    <Play className="h-4 w-4" strokeWidth={1.5} />
+                    Ver video
+                  </a>
+                )}
+                {selectedProject.githubUrl && (
+                  <a href={selectedProject.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-kelp">
+                    <Code2 className="h-4 w-4" strokeWidth={1.5} />
+                    {selectedProject.backendGithubUrl ? "Frontend" : "Repositorio"}
+                  </a>
+                )}
+                {selectedProject.backendGithubUrl && (
+                  <a href={selectedProject.backendGithubUrl} target="_blank" rel="noopener noreferrer" className="btn-kelp">
+                    <Code2 className="h-4 w-4" strokeWidth={1.5} />
+                    Backend
+                  </a>
+                )}
+              </div>
+            )}
+          </DialogContent>
+        )}
+      </Dialog>
     </section>
   );
 }

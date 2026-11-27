@@ -1,94 +1,71 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { ArrowDown, Mail, Github, Linkedin } from "lucide-react";
-
-const socialLinks = [
-  {
-    icon: Github,
-    href: "https://github.com/MarianoBB1988?tab=stars",
-    label: "GitHub",
-  },
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/in/mariano-bastarreix/",
-    label: "LinkedIn",
-  },
-];
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { BinaryLens } from "@/components/binary-lens";
 
 export function HeroSection() {
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section className="min-h-screen flex items-center px-6 py-20 relative">
-      {/* Social Links - Desktop Left Side */}
-      <div className="hidden lg:flex fixed left-8 bottom-0 flex-col items-center gap-6 after:content-[''] after:w-px after:h-24 after:bg-border">
-        {socialLinks.map((social) => (
-          <a
-            key={social.label}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 text-muted-foreground hover:text-primary hover:-translate-y-1 transition-all"
-            aria-label={social.label}
-          >
-            <social.icon className="h-5 w-5" />
-          </a>
-        ))}
-      </div>
+    <section className="hero-depths relative min-h-[100svh] flex items-center justify-center overflow-hidden px-6 pt-28 pb-24">
+      {/* Fondo propio del banner */}
+      <BinaryLens className="pointer-events-none absolute inset-0 h-full w-full" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#000c0b] via-[#000c0b]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-abyss" />
 
-      {/* Email - Desktop Right Side */}
-      <div className="hidden lg:flex fixed right-8 bottom-0 flex-col items-center gap-6 after:content-[''] after:w-px after:h-24 after:bg-border">
-        <a
-          href="mailto:mariano.bastarreix@gmail.com"
-          className="text-muted-foreground hover:text-primary transition-colors text-sm font-mono tracking-wider"
-          style={{ writingMode: "vertical-rl" }}
-        >
-          mariano.bastarreix@gmail.com
-        </a>
-      </div>
-
-      <div className="max-w-4xl mx-auto w-full">
-        <p className="text-primary font-mono text-sm mb-6 tracking-wider">
+      <div className="relative z-10 mx-auto flex max-w-[860px] flex-col items-center text-center">
+        <p className="eyebrow hero-in" style={{ "--d": "100ms" } as React.CSSProperties}>
           Desarrollador Full Stack
         </p>
-        <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-4 leading-tight text-balance">
+        <h1
+          className="display hero-in mt-8 text-platinum text-balance"
+          style={{ "--d": "250ms" } as React.CSSProperties}
+        >
           Mariano Bastarreix
         </h1>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-muted-foreground mb-8 leading-tight text-balance">
-          Aplicaciones Web y Sistemas Inteligentes
+        <h2
+          className="hero-in mt-6 text-[clamp(1.25rem,0.9rem+1.4vw,1.9rem)] leading-[1.3] tracking-[-0.02em] text-silver text-balance"
+          style={{ "--d": "400ms" } as React.CSSProperties}
+        >
+          Aplicaciones web y sistemas inteligentes
         </h2>
-        <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-12 max-w-xl">
-          Desarrollador Full Stack con experiencia en desarrollo backend y
-          frontend, enfocado en la creación de aplicaciones web escalables y
-          herramientas inteligentes que integran procesamiento de datos y
-          automatización.
+        <p
+          className="hero-in mt-8 max-w-[560px] text-base leading-[1.5] text-silver"
+          style={{ "--d": "550ms" } as React.CSSProperties}
+        >
+          Experiencia en desarrollo backend y frontend, enfocado en la creación
+          de aplicaciones web escalables y herramientas inteligentes que integran
+          procesamiento de datos y automatización.
         </p>
-        <div className="flex flex-wrap gap-4">
-          <Button
-            size="lg"
-            className="gap-2"
-            onClick={() => scrollToSection("proyectos")}
-          >
+        <div
+          className="hero-in mt-12 flex flex-wrap items-center justify-center gap-3"
+          style={{ "--d": "700ms" } as React.CSSProperties}
+        >
+          <button className="btn-aurora" onClick={() => scrollToSection("proyectos")}>
             Ver proyectos
-            <ArrowDown className="h-4 w-4" />
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="gap-2 bg-transparent"
-            onClick={() => scrollToSection("contacto")}
-          >
-            <Mail className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+          <button className="btn-kelp" onClick={() => scrollToSection("contacto")}>
             Contacto
-          </Button>
+          </button>
         </div>
       </div>
+
+      {/* Indicador de scroll */}
+      <button
+        onClick={() => scrollToSection("proyectos")}
+        className="hero-in group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.15em] text-silver hover:text-platinum transition-colors"
+        style={{ "--d": "1000ms" } as React.CSSProperties}
+        aria-label="Bajar a proyectos"
+      >
+        Scroll
+        <span className="relative h-10 w-px overflow-hidden bg-white/10">
+          <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent to-[#cbfffc]" />
+        </span>
+        <ArrowDown className="sr-only" />
+      </button>
     </section>
   );
 }
