@@ -9,7 +9,7 @@ export function HeroSection() {
   };
 
   return (
-    <section className="hero-depths relative min-h-[100svh] flex items-center justify-center overflow-hidden px-6 pt-28 pb-24">
+    <section className="hero-depths relative min-h-[100svh] flex items-center justify-center overflow-hidden px-6 pt-28 pb-36">
       {/* Fondo propio del banner */}
       <BinaryLens className="pointer-events-none absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#000c0b] via-[#000c0b]/80 to-transparent" />
@@ -56,7 +56,7 @@ export function HeroSection() {
       {/* Indicador de scroll */}
       <button
         onClick={() => scrollToSection("proyectos")}
-        className="hero-in group absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.15em] text-silver hover:text-platinum transition-colors"
+        className="hero-in group absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.15em] text-silver hover:text-platinum transition-colors"
         style={{ "--d": "1000ms" } as React.CSSProperties}
         aria-label="Bajar a proyectos"
       >
