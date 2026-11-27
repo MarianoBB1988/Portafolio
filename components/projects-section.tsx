@@ -8,10 +8,60 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { ArrowUpRight, Play, Stethoscope, MonitorPlay, Zap, Code2, TestTube, CreditCard, Github } from "lucide-react";
+import { ArrowUpRight, Play, Stethoscope, MonitorPlay, Zap, Code2, TestTube, CreditCard, Github, Layers, Globe, ChevronDown, Activity } from "lucide-react";
 import { Reveal, trackPointer } from "@/components/reveal";
+import { SanaexProducts } from "@/components/sanaex-products";
 
 export const projects = [
+  {
+    id: 0,
+    featured: true,
+    role: "CTO · Co-fundador",
+    title: "SanaEX — Suite de sistemas inteligentes",
+    description:
+      "Emprendimiento donde desarrollamos software de gestión a medida con IA integrada: historias clínicas, agendas y flujos de trabajo para veterinaria, odontología y cualquier operación que necesite orden. Como CTO, estoy a cargo del desarrollo tecnológico, la arquitectura de sistemas y el despliegue de las soluciones.",
+    fullDescription:
+      "SanaEX diseña y desarrolla software de gestión con SanaIA integrada, trabajando con equipos dedicados y entregas iterativas, con seguridad desde el diseño. La suite comparte una misma base —historias clínicas o registros, agendas, imagenología y una capa de inteligencia artificial— y se compone de cuatro productos: SanaVet (gestión veterinaria), SanaFlow (workflows y automatización de tareas para cualquier área), SanaDental (historia clínica electrónica y odontograma digital) y SanaRX (servidor PACS con visor web de imágenes médicas, implementado a demanda). SanaIA corre en toda la suite: resume historias clínicas, cruza datos para detectar patrones y sugiere próximos pasos. Mi rol como CTO: desarrollo tecnológico, arquitectura de sistemas y despliegue.",
+    technologies: [
+      "SanaIA",
+      "Historia clínica electrónica",
+      "Workflows",
+      "PACS / DICOM",
+      "Agendas",
+      "Seguridad desde el diseño",
+    ],
+    icon: Layers,
+    logo: "/sanaex-logo.png",
+    hasProducts: true,
+    websiteUrl: "https://www.sanaex.uy/",
+    features: [
+      "SanaVet — gestión veterinaria (en producción)",
+      "SanaFlow — workflows y automatización (en producción)",
+      "SanaDental — HCE odontológica (en producción)",
+      "SanaRX — servidor PACS y visor web (a demanda)",
+      "SanaIA — resume, analiza y sugiere",
+      "Desarrollo a medida con squads dedicados",
+    ],
+  },
+  {
+    id: 8,
+    title: "SanaHL7 — Dashboard clínico HL7 FHIR R4",
+    description:
+      "Dashboard clínico por paciente que lee datos HL7 FHIR R4: lista de pacientes y ficha con alergias, temperaturas, análisis y consultas. Más adelante, una IA propondrá un resumen y el código contrastará cada afirmación con los datos FHIR.",
+    fullDescription:
+      "Prototipo en desarrollo que lee un servidor HL7 FHIR R4 y arma la ficha de cada paciente con reglas explícitas y verificables: una temperatura o una alergia solo se muestra como válida si cumple los criterios (estado, unidad UCUM, fecha con hora y zona, paciente correcto); lo dudoso se marca \"Requiere revisión\" con su motivo y nunca se oculta. Los errores se tratan como datos: la pantalla muestra qué se pidió, qué estado HTTP volvió y el OperationOutcome. Todo el acceso a FHIR es del lado del servidor, sin caché, sin seguir redirecciones y con paginación validada para evitar SSRF. Incluye servidor HAPI local en Docker con datos ficticios y pruebas unitarias con Vitest. Próximas etapas: dashboard con gráficas, verificador de afirmaciones y resumen generado por IA (Groq) contrastado contra los datos FHIR.",
+    technologies: ["Next.js", "TypeScript", "HL7 FHIR R4", "Vitest", "Docker · HAPI", "Tailwind"],
+    icon: Activity,
+    githubUrl: "https://github.com/MarianoBB1988/SanaHL7",
+    features: [
+      "Lista de pacientes con búsqueda y paginación FHIR",
+      "Ficha: alergias, temperaturas, análisis y consultas",
+      "Lo dudoso se marca \"Requiere revisión\", nunca se oculta",
+      "Visor FHIR: petición, estado HTTP y JSON original",
+      "Acceso solo desde el servidor, protegido contra SSRF",
+      "Próximo: resumen con IA verificado contra los datos",
+    ],
+  },
   {
     id: 1,
     title: "DentalDoc - Historia Clínica Electrónica",
@@ -191,6 +241,7 @@ export const projects = [
 export function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
   const SelectedIcon = selectedProject?.icon;
+  const [productsOpen, setProductsOpen] = useState(false);
 
   return (
     <section id="proyectos" className="relative px-6 py-[120px] md:px-10">
@@ -210,19 +261,40 @@ export function ProjectsSection() {
           {projects.map((project, index) => {
             const IconComponent = project.icon;
             return (
-              <Reveal key={project.id} delay={(index % 2) * 120}>
+              <Reveal
+                key={project.id}
+                delay={(index % 2) * 120}
+                className={project.featured ? "md:col-span-2" : undefined}
+              >
                 <article
                   onPointerMove={trackPointer}
-                  className="surface-card group flex h-full flex-col p-9 md:p-10"
+                  className="surface-card group relative flex h-full flex-col p-9 md:p-10"
                 >
+                  {project.featured && project.logo && (
+                    <img
+                      src={project.logo}
+                      alt={project.title.split(" ")[0]}
+                      className="pointer-events-none absolute right-24 top-[220px] hidden h-44 w-44 -translate-y-1/2 rounded-full opacity-90 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:-rotate-6 group-hover:opacity-100 xl:block"
+                    />
+                  )}
                   <div className="mb-10 flex items-start justify-between gap-6">
                     <div className="flex items-center gap-4">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-abyss/60 text-mist transition-colors duration-300 group-hover:text-[#cbfffc]">
-                        <IconComponent className="h-5 w-5" strokeWidth={1.5} />
-                      </span>
-                      <span className="text-[10px] uppercase tracking-[0.15em] text-silver">
-                        {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-                      </span>
+                      {project.logo ? (
+                        <img src={project.logo} alt="" aria-hidden="true" className="h-11 w-11 rounded-full" />
+                      ) : (
+                        <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-abyss/60 text-mist transition-colors duration-300 group-hover:text-[#cbfffc]">
+                          <IconComponent className="h-5 w-5" strokeWidth={1.5} />
+                        </span>
+                      )}
+                      {project.role ? (
+                        <span className="rounded-[6px] bg-abyss/60 px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] text-phosphor">
+                          {project.role}
+                        </span>
+                      ) : (
+                        <span className="text-[10px] uppercase tracking-[0.15em] text-silver">
+                          {String(index).padStart(2, "0")} / {String(projects.length - 1).padStart(2, "0")}
+                        </span>
+                      )}
                     </div>
                     <button
                       onClick={() => setSelectedProject(project)}
@@ -234,12 +306,16 @@ export function ProjectsSection() {
                   </div>
 
                   <h3
-                    className="cursor-pointer text-[24px] leading-[1.3] tracking-[-0.02em] text-platinum"
+                    className={`cursor-pointer tracking-[-0.02em] text-platinum ${
+                      project.featured ? "text-[clamp(1.75rem,1.3rem+1.6vw,2.4rem)] leading-[1.1]" : "text-[24px] leading-[1.3]"
+                    }`}
                     onClick={() => setSelectedProject(project)}
                   >
                     {project.title}
                   </h3>
-                  <p className="mt-4 text-base leading-[1.5] text-silver">{project.description}</p>
+                  <p className={`mt-4 text-base leading-[1.5] text-silver ${project.featured ? "max-w-[820px]" : ""}`}>
+                    {project.description}
+                  </p>
 
                   <div className="mt-8 flex flex-wrap gap-2">
                     {project.technologies.slice(0, 4).map((tech) => (
@@ -255,6 +331,31 @@ export function ProjectsSection() {
                       <button onClick={() => setSelectedProject(project)} className="nav-link !text-platinum">
                         Ver detalles
                       </button>
+                      {project.hasProducts && (
+                        <button
+                          onClick={() => setProductsOpen((v) => !v)}
+                          aria-expanded={productsOpen}
+                          aria-controls="sanaex-productos"
+                          className="btn-aurora !py-2.5 !px-4 !text-[12px]"
+                        >
+                          {productsOpen ? "Ocultar productos" : "Ver productos"}
+                          <ChevronDown
+                            className={`h-3.5 w-3.5 transition-transform duration-500 ${productsOpen ? "rotate-180" : ""}`}
+                            strokeWidth={1.5}
+                          />
+                        </button>
+                      )}
+                      {project.websiteUrl && (
+                        <a
+                          href={project.websiteUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="nav-link inline-flex items-center gap-2"
+                        >
+                          <Globe className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          Sitio web
+                        </a>
+                      )}
                       {project.videoLinkedinUrl && (
                         <a
                           href={project.videoLinkedinUrl}
@@ -279,6 +380,7 @@ export function ProjectsSection() {
                       )}
                     </div>
                   </div>
+                  {project.hasProducts && <SanaexProducts open={productsOpen} />}
                 </article>
               </Reveal>
             );
@@ -291,10 +393,14 @@ export function ProjectsSection() {
           <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-2xl">
             <DialogHeader className="text-left">
               <div className="mb-4 flex items-center gap-4">
-                <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-kelp text-[#cbfffc]">
-                  <SelectedIcon className="h-5 w-5" strokeWidth={1.5} />
-                </span>
-                <p className="eyebrow">Proyecto</p>
+                {selectedProject.logo ? (
+                  <img src={selectedProject.logo} alt="" aria-hidden="true" className="h-11 w-11 rounded-full" />
+                ) : (
+                  <span className="flex h-11 w-11 items-center justify-center rounded-[6px] bg-kelp text-[#cbfffc]">
+                    <SelectedIcon className="h-5 w-5" strokeWidth={1.5} />
+                  </span>
+                )}
+                <p className="eyebrow">{selectedProject.role ?? "Proyecto"}</p>
               </div>
               <DialogTitle className="pr-8 text-[clamp(1.6rem,1.2rem+1.4vw,2.25rem)] font-medium leading-none tracking-[-0.03em] text-platinum">
                 {selectedProject.title}
@@ -329,8 +435,14 @@ export function ProjectsSection() {
               ))}
             </div>
 
-            {(selectedProject.githubUrl || selectedProject.videoLinkedinUrl) && (
+            {(selectedProject.githubUrl || selectedProject.videoLinkedinUrl || selectedProject.websiteUrl) && (
               <div className="flex flex-wrap gap-3 pt-6">
+                {selectedProject.websiteUrl && (
+                  <a href={selectedProject.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-aurora">
+                    <Globe className="h-4 w-4" strokeWidth={1.5} />
+                    Visitar sitio
+                  </a>
+                )}
                 {selectedProject.videoLinkedinUrl && (
                   <a href={selectedProject.videoLinkedinUrl} target="_blank" rel="noopener noreferrer" className="btn-aurora">
                     <Play className="h-4 w-4" strokeWidth={1.5} />
